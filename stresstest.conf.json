@@ -9,15 +9,15 @@
     {
       "name": "alice",
       "addresses": {
-        "standard": "tb1qEXAMPLE...",
-        "dilithium": "DEXAMPLE..."
+        "standard": "tbtq1qEXAMPLE...",
+        "dilithium": "tbtq1zEXAMPLE..."
       }
     },
     {
       "name": "bob",
       "addresses": {
-        "standard": "tb1qEXAMPLE...",
-        "dilithium": "DEXAMPLE..."
+        "standard": "tbtq1qEXAMPLE...",
+        "dilithium": "tbtq1zEXAMPLE..."
       }
     }
   ],
