@@ -32,6 +32,27 @@ class RPCError(Exception):
     pass
 
 
+
+def parse_dilithium_address(raw):
+    """Extract the address string from getnewdilithiumaddress output.
+
+    BTQ Core v0.6.0+ returns a JSON object with an "address" field (P2MR
+    witness v2), while older nodes returned a bare address string.
+    """
+    text = raw.strip()
+    if text.startswith("{"):
+        try:
+            payload = json.loads(text)
+        except json.JSONDecodeError as e:
+            raise RPCError(f"Invalid JSON from getnewdilithiumaddress: {e}") from e
+        if not isinstance(payload, dict) or not isinstance(payload.get("address"), str) or not payload["address"].strip():
+            raise RPCError("getnewdilithiumaddress JSON missing non-empty 'address' field")
+        return payload["address"].strip()
+    if not text:
+        raise RPCError("getnewdilithiumaddress returned an empty response")
+    return text
+
+
 class StressTest:
     def __init__(self, config, dry_run=False):
         self.config = config
@@ -121,7 +142,8 @@ class StressTest:
             print(f"  Standard: failed ({e})")
 
         try:
-            addr = self.btq_cli("getnewdilithiumaddress")
+            raw_dil = self.btq_cli("getnewdilithiumaddress")
+            addr = parse_dilithium_address(raw_dil)
             addresses["dilithium"] = addr
             print(f"  Dilithium: {addr}")
         except RPCError as e:
