@@ -4,6 +4,15 @@ Periodically sends small random transactions to configured peer addresses.
 Multiple participants run this on their own nodes to generate testnet
 transaction volume.
 
+Part of the [Bitcoin Quantum (BTQ)](https://bitcoinquantum.com) post-quantum blockchain ecosystem (built from Bitcoin Core with NIST FIPS 204 ML-DSA-87 / Dilithium5 signatures and BIP-360 P2MR outputs).
+
+- **Website:** https://bitcoinquantum.com
+- **BTQ Core:** https://github.com/btq-ag/btq-core
+- **Documentation:** https://docs.bitcoinquantum.com
+- **Block Explorer:** https://explorer.bitcoinquantum.com
+- **Mining Pool:** https://pool.bitcoinquantum.com
+- **Testnet Faucet:** https://faucet.bitcoinquantum.com
+
 ## Quick Start
 
 ```bash
